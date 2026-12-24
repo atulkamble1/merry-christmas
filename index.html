@@ -23,3 +23,103 @@ background:linear-gradient(90deg,#6b2434,#c4586a,#6b2434);position:relative}
 @media(prefers-reduced-motion:reduce){#globe.shake{animation:none}}
 </style>
 </head>
+<body>
+<h1 id="title"></h1>
+<button id="globe" aria-label="Shake the snow globe"><canvas id="c" width="600" height="600"></canvas></button>
+<div class="base"></div>
+<p id="msg" aria-live="polite">Tap the snow globe. I hid something inside for you.</p>
+
+<script>
+// ====== CHANGE THESE ======
+const NAME = "my sweet little cupcake 🧁";
+const FROM = "Yours, always";
+const MESSAGES = [
+  "Every snowflake here is one reason I smile when I think of you.",
+  "You are the warm window I want to come home to.",
+  "My favourite gift this year, and every year, is you.",
+  "Merry Christmas. I love you more than words can wrap. 🎁"
+];
+// ==========================
+
+document.getElementById("title").textContent = "Merry Christmas, " + NAME;
+const g = document.getElementById("globe"), msg = document.getElementById("msg");
+const x = document.getElementById("c").getContext("2d");
+let taps = 0;
+
+const flakes = Array.from({length:220}, () => ({
+  x:Math.random()*600, y:Math.random()*600, r:Math.random()*3+1, vx:0, vy:0
+}));
+const hearts = [];
+
+function shape(color, pts){
+  x.fillStyle = color; x.beginPath();
+  pts.forEach((p,i) => i ? x.lineTo(...p) : x.moveTo(...p));
+  x.fill();
+}
+function dot(px,py,r,color){
+  x.fillStyle = color; x.beginPath(); x.arc(px,py,r,0,7); x.fill();
+}
+
+function draw(t){
+  x.clearRect(0,0,600,600);
+  dot(440,140,38,"#fff1c4");
+  // snowy hill
+  x.fillStyle="#dfe8ff"; x.beginPath(); x.ellipse(300,600,420,150,0,0,7); x.fill();
+  // tree
+  [[180,90,70],[240,110,90],[310,130,110]].forEach(([top,h,w]) =>
+    shape("#1f6b57", [[220,top],[220+w,top+h],[220-w,top+h]]));
+  x.fillStyle="#7a4a35"; x.fillRect(207,440,26,40);
+  // lights: each tap turns on more
+  [[220,230],[195,305],[250,320],[170,400],[225,375],[280,410],[210,270],[240,425]]
+    .slice(0, 2+taps*2).forEach(([a,b],i) => {
+      x.shadowBlur = 18;
+      x.shadowColor = ["#ffd166","#ff6b8b","#7fd6ff"][i%3];
+      dot(a, b, 6+Math.sin(t/300+i)*1.5, x.shadowColor);
+    });
+  x.shadowBlur = 0;
+  x.font="40px serif"; x.textAlign="center";
+  x.fillStyle="#ffd166"; x.fillText("★",220,190);
+  // cosy house
+  x.fillStyle="#a8475c"; x.fillRect(360,390,110,90);
+  shape("#fff", [[345,395],[415,330],[485,395]]);
+  x.shadowBlur=30; x.shadowColor="#ffb347";
+  x.fillStyle="#ffd58a"; x.fillRect(385,415,32,32);
+  x.shadowBlur=0;
+  x.fillStyle="#4a2430"; x.fillRect(430,430,26,50);
+  // snow
+  flakes.forEach(f => {
+    f.x += f.vx + Math.sin(t/900+f.r*9)*.3;
+    f.y += f.vy + f.r*.25;
+    f.vx *= .97; f.vy *= .97;
+    if(f.y>600) f.y=0;
+    if(f.y<0) f.y=600;
+    f.x = (f.x+600)%600;
+    dot(f.x,f.y,f.r,"#ffffffcc");
+  });
+  // floating hearts
+  for(let i=hearts.length-1;i>=0;i--){
+    const h=hearts[i]; h.y-=h.s;
+    x.font=h.size+"px serif"; x.fillText("❤️",h.x,h.y);
+    if(h.y<-40) hearts.splice(i,1);
+  }
+  requestAnimationFrame(draw);
+}
+
+g.onclick = () => {
+  g.classList.remove("shake"); void g.offsetWidth; g.classList.add("shake");
+  flakes.forEach(f => { f.vx=(Math.random()-.5)*24; f.vy=(Math.random()-.5)*24; });
+  const i = taps % MESSAGES.length;
+  taps++;
+  msg.style.opacity = 0;
+  setTimeout(() => {
+    msg.textContent = MESSAGES[i] + (i===MESSAGES.length-1 ? " — " + FROM : "");
+    msg.style.opacity = 1;
+  }, 400);
+  if(i===MESSAGES.length-1)
+    for(let k=0;k<30;k++)
+      hearts.push({x:Math.random()*600, y:620+Math.random()*300, s:2+Math.random()*3, size:20+Math.random()*30});
+};
+requestAnimationFrame(draw);
+</script>
+</body>
+</html>

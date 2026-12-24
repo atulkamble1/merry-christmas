@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Merry Christmas, my sweet little cupcake 🧁</title>
+<link href="https://fonts.googleapis.com/css2?family=Berkshire+Swash&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;
+padding:24px 16px;text-align:center;color:#fff4e6;font-family:Quicksand,sans-serif;
+background:radial-gradient(circle at 50% 35%,#4a2a5e,#1b1238 55%,#0b0a22)}
+h1{font:400 clamp(2.2rem,9vw,4rem)/1.2 "Berkshire Swash",cursive;color:#ffd58a;text-shadow:0 0 24px #ff9a5a88}
+#globe{width:min(88vw,400px);aspect-ratio:1;border-radius:50%;cursor:pointer;border:2px solid #ffffff55;padding:0;
+box-shadow:0 0 60px #9fb8ff55,inset 0 0 50px #bcd0ff55;background:none;display:block}
+canvas{width:100%;height:100%;border-radius:50%;display:block}
+.base{width:min(62vw,280px);height:44px;margin-top:-30px;border-radius:12px 12px 24px 24px;
+background:linear-gradient(90deg,#6b2434,#c4586a,#6b2434);position:relative}
+#msg{min-height:5.5em;max-width:32ch;font-size:1.15rem;line-height:1.6;transition:opacity .4s}
+#globe.shake{animation:s .6s}
+@keyframes s{20%,60%{transform:rotate(-6deg)}40%,80%{transform:rotate(6deg)}}
+#globe:focus-visible{outline:3px solid #ffd58a;outline-offset:6px}
+@media(prefers-reduced-motion:reduce){#globe.shake{animation:none}}
+</style>
+</head>
